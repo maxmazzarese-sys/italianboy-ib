@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ItalianBoy $IB — Coming Soon</title>
+<style>
+  :root {
+    --green: #009246;
+    --white: #ffffff;
+    --red: #CE2B37;
+    --gold: #D4AF37;
+    --gold-light: #FFD700;
+    --dark: #0a0a0a;
+    --cream: #f8f4e9;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top:0; width:100%; z-index:100;
+    background: rgba(10,10,10,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,175,55,0.3);
+    padding: 1rem 2rem;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  nav .logo-text {
+    font-weight:900; font-size:1.4rem; letter-spacing:2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  nav a { color: var(--cream); text-decoration:none; margin-left:1.5rem; font-weight:600; }
+  nav a:hover { color: var(--gold); }
+  .hero {
+    min-height: 100vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding: 6rem 1rem 3rem;
+    background: radial-gradient(circle at center, rgba(212,175,55,0.15) 0%, transparent 70%);
+  }
+  .medallion {
+    width: min(420px, 80vw);
+    filter: drop-shadow(0 0 40px rgba(255,215,0,0.5));
+    animation: float 6s ease-in-out infinite;
+    margin-bottom: 2rem;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 4px;
+    margin-bottom: 0.5rem;
+  }
+  .ticker {
+    font-size: 2rem; color: var(--gold); font-weight:800; letter-spacing:3px; margin-bottom:1rem;
+  }
+  .coming-soon {
+    display:inline-block;
+    background: linear-gradient(90deg, var(--green), var(--red));
+    padding: 0.6rem 2rem;
+    border-radius: 50px;
+    font-weight:800; letter-spacing:2px; font-size:1.1rem;
+    margin: 1rem 0 2rem;
+    box-shadow: 0 0 20px rgba(206,43,55,0.4);
+  }
+  .cta-buttons { display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; }
+  .btn {
+    padding: 1rem 2.5rem; border-radius:50px; font-weight:800; text-decoration:none;
+    transition: all 0.3s; letter-spacing:1px;
+  }
+  .btn-primary {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    color: var(--dark);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,175,55,0.4); }
+  .btn-outline {
+    border: 2px solid var(--gold); color: var(--gold);
+  }
+  .btn-outline:hover { background: var(--gold); color: var(--dark); }
+  section { padding: 5rem 1.5rem; max-width:1200px; margin:0 auto; }
+  h2 {
+    text-align:center; font-size:2.5rem; margin-bottom:2rem;
+    color: var(--gold); letter-spacing:2px;
+  }
+  .about { text-align:center; font-size:1.2rem; line-height:1.8; max-width:800px; margin:0 auto; }
+  .tokenomics {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap:1.5rem; margin-top:2rem;
+  }
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius:16px; padding:2rem; text-align:center;
+    transition: transform 0.3s;
+  }
+  .card:hover { transform: translateY(-8px); border-color: var(--gold); }
+  .card h3 { color: var(--gold); font-size:1.4rem; margin-bottom:0.5rem; }
+  .roadmap { display:flex; flex-direction:column; gap:1.5rem; }
+  .phase {
+    display:flex; gap:1.5rem; align-items:flex-start;
+    background: rgba(255,255,255,0.03); padding:1.5rem; border-radius:12px;
+    border-left: 4px solid var(--gold);
+  }
+  .phase .num {
+    background: var(--gold); color:var(--dark); width:40px; height:40px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-weight:900; flex-shrink:0;
+  }
+  footer {
+    text-align:center; padding:3rem 1rem; border-top:1px solid rgba(212,175,55,0.2);
+    color: #888;
+  }
+  .socials { display:flex; justify-content:center; gap:1.5rem; margin:1.5rem 0; }
+  .socials a { color: var(--gold); font-size:1.5rem; text-decoration:none; }
+  @media (max-width:600px) {
+    nav { padding:1rem; }
+    nav a { margin-left:0.8rem; font-size:0.9rem; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo-text">ITALIANBOY</div>
+  <div>
+    <a href="#about">About</a>
+    <a href="#tokenomics">Tokenomics</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#join">Join</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <img src="logo.png" alt="ItalianBoy Gold Medallion" class="medallion">
+  <h1>ITALIANBOY</h1>
+  <div class="ticker">$IB</div>
+  <div class="coming-soon">COMING SOON</div>
+  <p style="font-size:1.3rem; max-width:600px; margin-bottom:2rem;">
+    The most based Italian memecoin. Gold standard energy. Pizza-powered. Sunglasses on. 
+    We don't launch until everything is perfect.
+  </p>
+  <div class="cta-buttons">
+    <a href="#join" class="btn btn-primary">Join the Waitlist</a>
+    <a href="https://t.me/italianboy" class="btn btn-outline" target="_blank">Telegram</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>The Legend</h2>
+  <div class="about">
+    <p>ItalianBoy isn't just another memecoin. He's the golden standard — Michelangelo's David with shades, a crown, and the Italian flag in his veins.</p>
+    <br>
+    <p>Born from pure meme culture and Italian pride. No rugs. No bullshit. Just pure, unfiltered $IB energy. When we launch, we launch right.</p>
+    <br>
+    <p><strong>Contract Address:</strong> TBA — Fair Launch Incoming</p>
+  </div>
+</section>
+
+<section id="tokenomics">
+  <h2>Tokenomics</h2>
+  <div class="tokenomics">
+    <div class="card">
+      <h3>1,000,000,000</h3>
+      <p>Total Supply</p>
+    </div>
+    <div class="card">
+      <h3>0%</h3>
+      <p>Team Allocation</p>
+    </div>
+    <div class="card">
+      <h3>100%</h3>
+      <p>Fair Launch</p>
+    </div>
+    <div class="card">
+      <h3>LP Burned</h3>
+      <p>Liquidity Locked Forever</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <h2>Roadmap</h2>
+  <div class="roadmap">
+    <div class="phase">
+      <div class="num">1</div>
+      <div>
+        <h3>Phase 1 — Foundation</h3>
+        <p>Website, Socials, Community Building. Shilling with style. (We are here)</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="num">2</div>
+      <div>
+        <h3>Phase 2 — Launch</h3>
+        <p>Fair launch on Solana / Pump.fun. Stealth then loud. Chart goes vertical.</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="num">3</div>
+      <div>
+        <h3>Phase 3 — Expansion</h3>
+        <p>CEX listings, influencer raids, ItalianBoy merch, real-world pizza parties.</p>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="num">4</div>
+      <div>
+        <h3>Phase 4 — Empire</h3>
+        <p>ItalianBoy becomes a cultural phenomenon. $IB to the moon and beyond.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join" style="text-align:center;">
+  <h2>Join the Family</h2>
+  <p style="font-size:1.2rem; margin-bottom:2rem;">Get notified the second we launch. No FOMO allowed.</p>
+  <div class="cta-buttons">
+    <a href="https://t.me/italianboy" class="btn btn-primary" target="_blank">Telegram</a>
+    <a href="https://x.com/italianboy" class="btn btn-outline" target="_blank">X / Twitter</a>
+  </div>
+  <form style="margin-top:2rem;" onsubmit="alert('You\'re on the list! We\'ll ping you at launch.'); return false;">
+    <input type="email" placeholder="Your email for launch alert" required style="padding:1rem; border-radius:50px; border:1px solid var(--gold); background:rgba(255,255,255,0.1); color:white; width:min(400px,90%); margin-right:0.5rem;">
+    <button type="submit" class="btn btn-primary">Notify Me</button>
+  </form>
+</section>
+
+<footer>
+  <div class="socials">
+    <a href="https://t.me/italianboy" target="_blank">Telegram</a>
+    <a href="https://x.com/italianboy" target="_blank">X</a>
+  </div>
+  <p>ItalianBoy $IB — The Gold Standard of Memecoins</p>
+  <p style="margin-top:1rem; font-size:0.8rem;">Not financial advice. Memecoins are high risk. DYOR. This is a pre-launch community site.</p>
+</footer>
+</body>
+</html>
